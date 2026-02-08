@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#b30000;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+.active{display:flex;}
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:white;
+color:#b30000;
+margin:10px;
+cursor:pointer;
+}
+.heart{
+position:fixed;
+font-size:24px;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},250);
+</script>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+<h1>Do you want to see this my love ❤️?</h1>
+<button onclick="next(2)" id="yes">Yes</button>
+<button onclick="grow()">No</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+<h1>View this alone my love 💓</h1>
+<p>I Love Youuuuuuuuuuuuu 😘</p>
+<button onclick="next(3)">Enter</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+<h2>You can do it baby 💪<br>I'm rooting for you 📚</h2>
+<button onclick="motivate()">Tap for motivation</button>
+<p id="msg"></p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<!-- Page 4 (Main Message) -->
+<div class="page" id="p4">
+<p style="max-width:500px; line-height:1.7; font-size:17px;">
+There are nights when I lie awake thinking about you… about everything we have shared — the laughter, the small arguments, the tears, the apologies, the promises, and the quiet moments that meant more than words ever could 🤪🥰. And in those silent hours, I realize something very powerful: no matter how hard life gets, I never want to go through a single day without you in it 🫀🫶🤍.
+
+You have taught me what love truly feels like. Not just butterflies or excitement, but the kind of love that stays… the kind that forgives, that understands, that is patient, and that chooses the other person again and again, every single day. Loving you is not something I do because I have to — it is something my heart does naturally, effortlessly, endlessly.
+
+I admire you so much, not only for who you are, but for who you are becoming. Your strength, your intelligence, your determination, your beautiful heart — they inspire me more than you know. Every time you sit down to study, every time you push yourself to do better, I feel so proud of you. That is why I will always remind you: <b>you can do it baby, I’m rooting for you</b>. I believe in you with all my heart.
+
+Sometimes I replay our memories in my mind like a movie I never get tired of watching. Your smile, your voice, your presence — they have become a part of me. You are not just someone I love; you are someone my soul feels connected to in a way I cannot fully explain.
+
+No matter where life takes us, no matter the challenges, the distance, or the circumstances, one thing will always remain the same — my heart has chosen you, and it will keep choosing you. Over and over again.
+
+You mean more to me than words can ever completely describe. And if I had to live this life a thousand times, I would still look for you in every one of them.
+</p>
+
+<br><br>
+<b style="font-size:18px;">
+ADEWALE MOYOSOLUWA COMFORT TIOLUWANIMI IYAWO MOBOLADE
+</b>
+
+<br><br>
+<b>YOURS FAITHFULLY<br>OMOTUNDE MOBOLADE ENOCH</b>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+function grow(){
+let y=document.getElementById('yes');
+y.style.fontSize=(parseInt(window.getComputedStyle(y).fontSize)+5)+'px';
+}
+function motivate(){
+let m=[
+"You can do it baby, I'm rooting for you ❤️",
+"I believe in you more than anything 💕",
+"Keep studying, your success is certain 🌟",
+"You make me proud every day 😘"
+];
+document.getElementById('msg').innerText=m[Math.floor(Math.random()*m.length)];
+}
+</script>
+
+</body>
+  </html>
